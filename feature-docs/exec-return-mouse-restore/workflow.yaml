@@ -139,6 +139,13 @@ tasks:
     notes: null
 review:
   status: pending
+  plan:
+    floor:
+    - comprehensive
+    - security
+    - spec
+    discretionary: []
+    cross_validation: false
   rounds_completed: 0
   residual_critical_high: 0
   needs_rework: false
