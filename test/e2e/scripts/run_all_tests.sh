@@ -196,6 +196,8 @@ FULL_RUN_LIST=(
     "Mouse Tests|test_mouse_click_moves_cursor"
     "Mouse Tests|test_mouse_drag_marks_range"
     "Mouse Tests|test_mouse_double_click_enters_directory"
+    "Mouse Tests|test_mouse_restored_after_viewer"
+    "Mouse Tests|test_mouse_restored_after_shell_command"
 )
 
 # Show usage

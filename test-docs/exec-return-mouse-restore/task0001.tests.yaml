@@ -1,0 +1,32 @@
+task_id: task0001
+baseline_failures: []          # go test ./... was fully green before any change (4a)
+final_failures: []             # re-run after implementation: go test ./... fully green; full E2E run (make test-e2e) 272 assertions, 0 failed; run_all_tests.sh --check-list exit 0
+acceptance_tests:
+  AC-1:
+    tests: [TestHandleExecCompletion_Success_ReturnsMouseEnableCmd/exec_completion]
+    red_confirmed: true
+    red_reason: "model_update_exec_mouse_test.go:66: Update returned a nil command, want the mouse-enable command (handleExecFinished returned nil on success before the change)"
+  AC-2:
+    tests: [TestHandleExecCompletion_Failure_BatchesMouseEnableCmd/exec_completion]
+    red_confirmed: true
+    red_reason: "model_update_exec_mouse_test.go:108: command did not yield a tea.BatchMsg, want a batch of the mouse-enable and status-clear commands (handleExecFinished returned only the status-clear tick before the change; the status text and error flag assertions already held, as FR3 requires)"
+  AC-3:
+    tests: [TestHandleExecCompletion_Success_ReturnsMouseEnableCmd/shell_command_completion]
+    red_confirmed: true
+    red_reason: "model_update_exec_mouse_test.go:66: Update returned a nil command, want the mouse-enable command (handleShellCommandFinished returned nil on success before the change)"
+  AC-4:
+    tests: [TestHandleExecCompletion_Failure_BatchesMouseEnableCmd/shell_command_completion]
+    red_confirmed: true
+    red_reason: "model_update_exec_mouse_test.go:108: command did not yield a tea.BatchMsg, want a batch of the mouse-enable and status-clear commands (handleShellCommandFinished returned only the status-clear tick before the change)"
+  AC-5:
+    tests: [test_mouse_restored_after_viewer]
+    red_confirmed: true
+    red_reason: "Run in the E2E container before the handler change: flags read 1 1 after startup and 0 0 while the pager ran, then 'Mouse flags read 1 1 after the pager quits' failed with 'Last observed mouse flags: 0 0' after the 10-second deadline"
+  AC-6:
+    tests: [test_mouse_restored_after_shell_command]
+    red_confirmed: true
+    red_reason: "Run in the E2E container before the handler change: flags read 1 1 after startup and 0 0 while the foreground shell command ran, then 'Mouse flags read 1 1 after the foreground shell command ends' failed with 'Last observed mouse flags: 0 0' after the 10-second deadline"
+  AC-7:
+    tests: []
+    red_confirmed: true
+    red_reason: "Registration part: run_all_tests.sh as of HEAD (before the two entries were added), run with --check-list against the new mouse_tests.sh, exited 1 reporting 'Missing from run list' for test_mouse_restored_after_shell_command and test_mouse_restored_after_viewer; after registration it exits 0 (OK, 125 entries). The remaining parts (unit tests and full E2E run pass with every existing test unchanged, go.mod and go.sum unchanged) are non-regression guards with no pre-implementation red state: go test ./... and the full E2E run were green before the change and stay green (272 assertions, 0 failed), and git status shows go.mod and go.sum untouched. No existing test reads run_all_tests.sh or mouse_tests.sh as a real input (runner_self_test.sh only uses synthetic fixture copies of run_all_tests.sh), so no existing test is listed."
