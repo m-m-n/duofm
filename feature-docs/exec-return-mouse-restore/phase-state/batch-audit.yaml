@@ -10,9 +10,7 @@ records:
   - decide_autonomously
   freeform: null
   normalized_answer: analyst が自律判断し design step を skipped とした（見た目の変更なし）
-  resolution_note: 'gate: create-spec.design-step; policy decide_autonomously; round-1
-    packet lacked the option and was marked obsolete, analyst resolved it in round
-    2'
+  resolution_note: 'gate: create-spec.design-step; policy decide_autonomously; round-1 packet lacked the option and was marked obsolete, analyst resolved it in round 2'
 - question_id: create-spec.design-system
   packet_id: null
   answered_at: '2026-12-02T21:03:47+09:00'
@@ -21,7 +19,14 @@ records:
   selected_option_ids:
   - project_native
   freeform: null
-  normalized_answer: 'project_native: internal/ui/theme.go, internal/ui/styles.go,
-    internal/config/colors.go'
-  resolution_note: 'gate: create-spec.design-system; policy top_candidate_or_none;
-    3 candidates detected (lipgloss theme/styles, ANSI color config)'
+  normalized_answer: 'project_native: internal/ui/theme.go, internal/ui/styles.go, internal/config/colors.go'
+  resolution_note: 'gate: create-spec.design-system; policy top_candidate_or_none; 3 candidates detected (lipgloss theme/styles, ANSI color config)'
+- question_id: create-spec.command-approval
+  packet_id: null
+  answered_at: '2026-12-02T21:03:57+09:00'
+  source: batch-decision-table
+  answer_mode: multi_select
+  selected_option_ids: []
+  freeform: null
+  normalized_answer: auto_record 3 commands
+  resolution_note: 'gate: create-spec.command-approval; policy auto_record; auto-approved commands: podman run --rm --userns=keep-id -v "$PWD":"$PWD" -w "$PWD" -v "$HOME/go/src/duofm/.git":"$HOME/go/src/duofm/.git":ro -v duofm-gomod:/gomod:U -v duofm-gocache:/gocache:U -e GOMODCACHE=/gomod -e GOCACHE=/gocache -e GOTOOLCHAIN=local -e DISPLAY=:0 -e GIT_CONFIG_COUNT=2 -e GIT_CONFIG_KEY_0=init.defaultBranch -e GIT_CONFIG_VALUE_0=main -e GIT_CONFIG_KEY_1=safe.directory -e GIT_CONFIG_VALUE_1="$HOME/go/src/duofm" docker.io/library/golang:1.25.5-trixie make build | podman run --rm --userns=keep-id -v "$PWD":"$PWD" -w "$PWD" -v "$HOME/go/src/duofm/.git":"$HOME/go/src/duofm/.git":ro -v duofm-gomod:/gomod:U -v duofm-gocache:/gocache:U -e GOMODCACHE=/gomod -e GOCACHE=/gocache -e GOTOOLCHAIN=local -e DISPLAY=:0 -e GIT_CONFIG_COUNT=2 -e GIT_CONFIG_KEY_0=init.defaultBranch -e GIT_CONFIG_VALUE_0=main -e GIT_CONFIG_KEY_1=safe.directory -e GIT_CONFIG_VALUE_1="$HOME/go/src/duofm" docker.io/library/golang:1.25.5-trixie go test ./... | podman run --rm --userns=keep-id -v "$PWD":"$PWD" -w "$PWD" -v "$HOME/go/src/duofm/.git":"$HOME/go/src/duofm/.git":ro -v duofm-gomod:/gomod:U -v duofm-gocache:/gocache:U -e GOMODCACHE=/gomod -e GOCACHE=/gocache -e GOTOOLCHAIN=local -e DISPLAY=:0 -e GIT_CONFIG_COUNT=2 -e GIT_CONFIG_KEY_0=init.defaultBranch -e GIT_CONFIG_VALUE_0=main -e GIT_CONFIG_KEY_1=safe.directory -e GIT_CONFIG_VALUE_1="$HOME/go/src/duofm" docker.io/library/golang:1.25.5-trixie gofmt -w .'
