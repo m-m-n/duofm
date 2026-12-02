@@ -1,18 +1,43 @@
 schema_version: 1
 feature: exec-return-mouse-restore
 phase: create-spec
-status: dispatching
+status: awaiting_answers
 generation: 1
 base_revision: 407098b1a34673b1433c084e4de01d7a491fcd2f
 last_input_digest: sha256:4485e00e61958360531be8731bd74dd8ed3f373d64d9d87a61c8568308d53d30
 active_request_id: create-spec-run-0001
-packets: {}
-answers: {}
+packets:
+  create-spec-q0001:
+    status: answered
+    issued_at: '2026-12-02T20:58:51+09:00'
+    questions:
+    - question_id: requirement.regression-test-level
+      status: answered
+    - question_id: design-step.decision
+      status: obsolete
+answers:
+  requirement.regression-test-level:
+    packet_id: create-spec-q0001
+    answered_at: '2026-12-02T20:58:51+09:00'
+    source: batch-codex-consultation
+    answer_mode: single_select
+    selected_option_ids:
+    - unit_and_e2e
+    freeform: null
+    normalized_answer: 'ユニット + E2E。ユニット: execFinishedMsg / shellCommandFinishedMsg
+      の成功時・エラー時に返る cmd（BatchMsg 内を含む）に tea.EnableMouseCellMotion のメッセージが入ることを確認する。E2E:
+      tmux display-message の #{mouse_button_flag} #{mouse_sgr_flag} で、起動後 1 1、外部コマンド実行中
+      0 0、復帰後 1 1 を期限付きで待って確認する（less によるビューア v と、前面シェル ! の 2 経路）。新テストは run_all_tests.sh
+      の FULL_RUN_LIST に登録する。'
+    resolution_note: 'gate: create-spec.requirement-clarification; policy: codex_consultation;
+      codex_consulted: true (1 turn, converged, confidence 0.97); chosen: unit_and_e2e;
+      not chosen: unit_only; assumption A3 confirmed by Codex from Debian bookworm
+      tmux 3.3a sources (not executed in container); recorded_as_assumption: true'
 worker_runs:
 - request_id: create-spec-run-0001
-  status: dispatched
+  status: needs_user_input
   input_digest: sha256:4485e00e61958360531be8731bd74dd8ed3f373d64d9d87a61c8568308d53d30
-  output_digest: null
+  output_digest: sha256:7bb73124e0791e7498053d8f02e64448aff4c6975a56d06ac18ea5decbc51dc8
   dispatch_digest_inputs:
     CLAUDE.md: sha256:176f6972c3584ae335fb0fe1665cfff7e539f383fdb95138e545c1ec6ed862b2
     LICENSE: sha256:76519503c51bd2596f249bffaed80488e59250633be6aca4c55de96b95cb178a
@@ -51,4 +76,6 @@ patches: []
 progress_fingerprint: null
 stale_redispatch_count: 0
 resolved_input_cache: {}
-last_error: null
+last_error: 'create-spec-run-0001: question_packet validation error (gate_id create-spec.design-step
+  requires option_id decide_autonomously); question design-step.decision marked obsolete
+  and re-requested on re-dispatch'
