@@ -1,0 +1,67 @@
+schema_version: 2
+feature: exec-return-mouse-restore
+tier: full
+bases:
+- basis: description_only
+  score:
+    type: score
+    score: 1.17
+    confidence: 0.83
+    legend:
+      '0': 'Only a wording or rule-text change: no new logic, and no test change.'
+      '1': A rule addition combined with a test addition, or a small change spread
+        across a few files together with a small test change.
+      '2': New logic, a change reaching across several modules, or a change to an
+        external contract.
+      '3': 'A broad cross-cutting change: new files, new modules, a new dependency,
+        or a change to the architecture.'
+    probabilities:
+      '0': 0.0
+      '1': 0.83
+      '2': 0.17
+      '3': 0.0
+  observed_at: '2026-12-02T20:52:52+09:00'
+- basis: description_plus_code
+  score:
+    type: score
+    score: 1.22
+    confidence: 0.79
+    legend:
+      '0': 'Only a wording or rule-text change: no new logic, and no test change.'
+      '1': A rule addition combined with a test addition, or a small change spread
+        across a few files together with a small test change.
+      '2': New logic, a change reaching across several modules, or a change to an
+        external contract.
+      '3': 'A broad cross-cutting change: new files, new modules, a new dependency,
+        or a change to the architecture.'
+    probabilities:
+      '0': 0.0
+      '1': 0.79
+      '2': 0.21
+      '3': 0.0
+  observed_at: '2026-12-02T20:52:52+09:00'
+pre_survey_estimate:
+  files_expected:
+  - internal/ui/model_update.go
+  - internal/ui/model_update_mouse_refresh_test.go
+  changed_lines_approx: 40
+  new_functions_needed: 1
+  new_files_needed: 0
+  new_dependencies_needed: []
+  covering_tests_exist: false
+  spillover_modules: []
+  work_still_required: true
+  test_change_kind: new_behavior_tests
+  added_test_cases_approx: 4
+  body_change_kind: new_logic
+  change_containment: single_module
+  caller_and_dependency_count: 7
+  changes_external_contract: false
+  changes_behavior: true
+  evidence: cmd/duofm/main.go:104 で起動時にマウスを有効化する。Bubble Tea v1.3.10 の tty.go:45 で端末解放時に無効化し、tea.go:885–916
+    の復帰処理には再有効化がない。internal/ui/exec.go:58,67,99,120,198 の前面実行5経路と、同:228,233 の背面実行1経路が完了通知を送る。この6経路と
+    Bubble Tea 1依存を計上した。internal/ui/model_update.go:323–327,499–526 の2処理は成功時に nil、失敗時に状態表示を消すコマンドを返す。失敗時のコマンドを
+    tea.Batch で維持し、両通知の成功・失敗で tea.EnableMouseCellMotion を検証するテスト関数1本、4ケースを見込む。internal/ui/exec_test.go:55–185
+    は通知内容やコマンドの有無を確認し、internal/ui/model_update_mouse_refresh_test.go:246–284 は完了通知後のドラッグ状態を確認する。test/e2e/scripts/tests/mouse_tests.sh:39–54
+    はマウス入力を直接注入する。端末のマウス再有効化を検証する既存テストは確認できず、再現手順は実行していない
+decided_at: '2026-12-02T20:52:52+09:00'
