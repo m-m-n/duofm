@@ -133,8 +133,8 @@ tasks:
     - FR2
     - FR3
     - NFR1
-    status: pending
-    branch: null
+    status: in_progress
+    branch: em-workflow/exec-return-mouse-restore/task0001
     notes: null
 review:
   status: pending
