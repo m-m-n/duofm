@@ -1,0 +1,38 @@
+schema_version: 1
+feature: exec-return-mouse-restore
+phase: create-plan
+status: dispatching
+generation: 1
+base_revision: ac3c3dbf2f07bb20e5967ebcf59df0b06540ec1f
+last_input_digest: sha256:be52f67af1acb78c2e47c55fbe1e503be2fe332c8acf631323fa06c15d89f50d
+active_request_id: create-plan-run-0001
+packets: {}
+answers: {}
+worker_runs:
+- request_id: create-plan-run-0001
+  status: dispatched
+  input_digest: sha256:be52f67af1acb78c2e47c55fbe1e503be2fe332c8acf631323fa06c15d89f50d
+  output_digest: null
+  dispatch_digest_inputs:
+    ${CLAUDE_PLUGIN_ROOT}/references/contracts/planner-contract.md: sha256:18464486c0546613d92935cba80087c4980d3791d41838162d23840e431da515
+    ${CLAUDE_PLUGIN_ROOT}/references/impl-skills.yaml: sha256:6b372678cdbbeb88b30c34d151c843e1a7072dd021a2ef1ac5fbaafae0bd67c2
+    ${CLAUDE_PLUGIN_ROOT}/references/license-compat.md: sha256:52a07c5d0199a693958d0c9ec4768e8aa248cf95bdb9172dec75296aac5980be
+    ${CLAUDE_PLUGIN_ROOT}/references/review-rules.yaml: sha256:56fbc7788c9bf3d2ccd2ef0be569a94e1854e12c177dcc5fa69b96ee4b95c931
+    ${CLAUDE_PLUGIN_ROOT}/references/templates/task-plan.md: sha256:55eb61de4f1fb012275915f2f1aa689accca46ef30c5d6f8407f655da6cbb814
+    ${CLAUDE_PLUGIN_ROOT}/references/templates/threat-model.md: sha256:6943baf20f089b2ab7a6d0d6b4842a6b7075325a747827b9225304881e0b1278
+    ${CLAUDE_PLUGIN_ROOT}/references/workflow-schema.md: sha256:5bd8500c203c4f17cde4193ee43d561073fe7f47099d61a55eb593e098881d87
+    ${CLAUDE_PLUGIN_ROOT}/skills/plan-writing/SKILL.md: sha256:737b3e84404bb5b80210a14ea8c16fe3e9af8abc3455c6579f5bc5247db390d0
+    feature-docs/exec-return-mouse-restore/REQUIREMENTS.md: sha256:e958b1e9f35906d135c246992b964ab942d3a5c6e7e25a5e15d73cb5ba06f904
+    feature-docs/exec-return-mouse-restore/SPEC.md: sha256:2f7f80c9ccb3d9d00b183e1ff514bd9ecd3d217cd6bf57bba760c1d5b959cb7b
+    feature-docs/exec-return-mouse-restore/workflow.yaml: sha256:8bf50da1439942b940e00a8fa3fe40678cdc8955e9d63655aad83d0f525ad1b7
+    internal/config/colors.go: sha256:f9991529908c25c68b30b7af5011849fe5f9d249519f1719a3672bc97b5af4b2
+    internal/ui/styles.go: sha256:49346748d08bba3ed7755540c6727b30ae3df3aec973068588d0d5ee4cb452a3
+    internal/ui/theme.go: sha256:19a88778bd7c8cf9fe4d95978bbc61a96a7586aca59139f8eaba7adb46ad5215
+artifacts: []
+other_feature_doc_fixes: []
+orchestrator_doc_edits: []
+patches: []
+progress_fingerprint: null
+stale_redispatch_count: 0
+resolved_input_cache: {}
+last_error: null
