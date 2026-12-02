@@ -1,0 +1,48 @@
+feature: exec-return-mouse-restore
+collected_at: "2026-12-02T21:59:00+09:00"
+session_ids:
+  - 01a236d4-c2a7-74d1-be25-856e2cbba8c5
+signals:
+  review_critical_high: []
+  conflict_reworks: []
+  file_prediction_misses: []
+  verification_failures: []
+  discretionary_perspectives: []
+  declined_findings: []
+  tier_decision:
+    tier: full
+    rationale: "description_plus_code の最終読みは score 1.22（バケット 1 が 0.79）で、閾値表により full と判定した"
+    bases:
+      - basis: description_only
+        score:
+          type: score
+          score: 1.17
+          confidence: 0.83
+          probabilities: {'0': 0.0, '1': 0.83, '2': 0.17, '3': 0.0}
+        observed_at: "2026-12-02T20:52:52+09:00"
+      - basis: description_plus_code
+        score:
+          type: score
+          score: 1.22
+          confidence: 0.79
+          probabilities: {'0': 0.0, '1': 0.79, '2': 0.21, '3': 0.0}
+        observed_at: "2026-12-02T20:52:52+09:00"
+    pre_survey_estimate:
+      files_expected:
+        - internal/ui/model_update.go
+        - internal/ui/model_update_mouse_refresh_test.go
+      changed_lines_approx: 40
+      new_functions_needed: 1
+      new_files_needed: 0
+      new_dependencies_needed: []
+      covering_tests_exist: false
+      work_still_required: true
+      test_change_kind: new_behavior_tests
+      body_change_kind: new_logic
+      change_containment: single_module
+      changes_external_contract: false
+      changes_behavior: true
+follow_up_drafts: []
+lessons_candidates:
+  - "verify の手動確認 M-1〜M-3（実端末と nvim が必要）は無人実行では未評価のまま残った"
+  - "review で low に下げた 2 件（単体テストの強度、E2E の待機期限）は記録対象外のため追跡されていない"
