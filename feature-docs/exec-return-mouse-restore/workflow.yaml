@@ -133,7 +133,7 @@ tasks:
     - FR2
     - FR3
     - NFR1
-    status: in_progress
+    status: merged
     branch: em-workflow/exec-return-mouse-restore/task0001
     notes: null
 review:
