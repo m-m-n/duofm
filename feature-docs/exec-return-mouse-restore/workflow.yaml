@@ -106,7 +106,8 @@ workflow:
   completed_at_commit: 11cf2151738e234259f45d64734eb66c830f31d5
   base_commit: a1de736463eed7e6f85f4d504d3e2877246eb90e
 - id: review
-  status: in_progress
+  status: completed
+  completed_at_commit: da67667e28511e26e611d9c607c1fd2a3c65d660
 - id: verify
   status: pending
   result: null
@@ -138,7 +139,7 @@ tasks:
     branch: em-workflow/exec-return-mouse-restore/task0001
     notes: null
 review:
-  status: pending
+  status: completed
   plan:
     floor:
     - comprehensive
@@ -146,7 +147,11 @@ review:
     - spec
     discretionary: []
     cross_validation: false
-  rounds_completed: 0
+  rounds_completed: 1
+  perspectives:
+  - comprehensive
+  - security
+  - spec
   residual_critical_high: 0
   needs_rework: false
 requirements:

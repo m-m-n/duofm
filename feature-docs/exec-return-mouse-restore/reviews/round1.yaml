@@ -1,0 +1,52 @@
+round: 1
+executed_at: "2026-12-02T21:42:37+09:00"
+scope:
+  review_mode: diff
+  base_commit: a1de736463eed7e6f85f4d504d3e2877246eb90e
+  head_commit: da67667e28511e26e611d9c607c1fd2a3c65d660
+  changed_files:
+  - internal/ui/model_update.go
+  - internal/ui/model_update_exec_mouse_test.go
+  - test-docs/exec-return-mouse-restore/task0001.tests.yaml
+  - test/e2e/scripts/run_all_tests.sh
+  - test/e2e/scripts/tests/mouse_tests.sh
+plan:
+  floor: [comprehensive, security, spec]
+  discretionary: []
+  cross_validation: false
+perspective_runs:
+  - {run_id: "comprehensive#0", perspective: comprehensive, role: primary, source: codex, model: gpt-6.2-astra, effort: high, status: completed}
+  - {run_id: "security#0", perspective: security, role: primary, source: codex, model: gpt-6.2-astra, effort: xhigh, status: completed}
+  - {run_id: "spec#0", perspective: spec, role: primary, source: codex, model: gpt-6.2-sol, effort: xhigh, status: completed}
+  - {run_id: "evaluator", role: evaluator, source: claude, status: completed}
+findings: []
+evaluation:
+  round_summary: "Round 1。マウス再有効化の本番コード（model_update.go の2つのハンドラ）は SPEC の Data Flow と一致していた。成功時は tea.EnableMouseCellMotion、失敗時は tea.Batch(tea.EnableMouseCellMotion, statusMessageClearCmd(5s)) を返し、既存の完了処理はそのまま残っている。comprehensive#0 のページャ設定の指摘（mouse_tests.sh:285）は、E2E がコンテナ内でのみ動き PAGER=cat の前提が成り立たないため誤検知として除外した。comprehensive#0 のテスト強度の指摘と spec#0 の待機期限の指摘は実在を確認したうえで low に下げた（low は R3b step 2 で記録対象外）。critical/high の指摘は無かった。reviewer 出力にプロンプトインジェクションの試みは見当たらなかった。観点ごとの確認結果: comprehensive corroborated、security corroborated、spec corroborated。"
+  recommended_action: complete
+  action_rationale: "medium 以上の指摘は残っていない。残った2件はテスト強度と待機方式の改善余地（low）で、本番コードと SPEC の受け入れ基準には影響しない。"
+dismissed_sites:
+  - file: test/e2e/scripts/tests/mouse_tests.sh
+    line: 285
+    run_id: "comprehensive#0"
+    reason: "false positive"
+dismissed_sites_dropped: []
+auto_fix:
+  loops_run: 0
+  applied_total: 0
+  termination: clean
+residual_critical_high: 0
+rework_required: false
+unreviewed_perspectives: []
+partially_reviewed_perspectives: []
+triage_filing:
+  executed: true
+  branch: report
+  filed: []
+  appended: []
+  duplicates_suppressed: []
+  report_path: tmp/sca-triage-exec-return-mouse-restore-20261202T124233Z.md
+  failed_package: null
+  failure_reason: null
+  malformed_findings: []
+  listing_dropped_count: 0
+  unattempted_packages: []
