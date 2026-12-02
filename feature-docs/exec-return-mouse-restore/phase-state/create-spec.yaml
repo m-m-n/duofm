@@ -1,0 +1,54 @@
+schema_version: 1
+feature: exec-return-mouse-restore
+phase: create-spec
+status: dispatching
+generation: 1
+base_revision: 407098b1a34673b1433c084e4de01d7a491fcd2f
+last_input_digest: sha256:4485e00e61958360531be8731bd74dd8ed3f373d64d9d87a61c8568308d53d30
+active_request_id: create-spec-run-0001
+packets: {}
+answers: {}
+worker_runs:
+- request_id: create-spec-run-0001
+  status: dispatched
+  input_digest: sha256:4485e00e61958360531be8731bd74dd8ed3f373d64d9d87a61c8568308d53d30
+  output_digest: null
+  dispatch_digest_inputs:
+    CLAUDE.md: sha256:176f6972c3584ae335fb0fe1665cfff7e539f383fdb95138e545c1ec6ed862b2
+    LICENSE: sha256:76519503c51bd2596f249bffaed80488e59250633be6aca4c55de96b95cb178a
+    cmd/duofm/main.go: sha256:218a876661a671d27d760ec8d711c9ae63411d8834ab5293463c8ab77d95ec3c
+    go.mod: sha256:acd78dd722af2223fbd07ce648debc2b9a98cc8325e55bfd6ee716d5cf29427c
+    internal/config/colors.go: sha256:f9991529908c25c68b30b7af5011849fe5f9d249519f1719a3672bc97b5af4b2
+    internal/ui/exec.go: sha256:fc40820292ea5a1d377a0cb78440125dce880f1cc34f6df985e59d73457f6c52
+    internal/ui/model_update.go: sha256:e442540de92e3320fcd10ff7a9ac8c5ba0b373c934544a523832827a0e978f9f
+    internal/ui/styles.go: sha256:49346748d08bba3ed7755540c6727b30ae3df3aec973068588d0d5ee4cb452a3
+    internal/ui/theme.go: sha256:19a88778bd7c8cf9fe4d95978bbc61a96a7586aca59139f8eaba7adb46ad5215
+    test/README.md: sha256:c6ecbe43a0b2e4a222f3fbce20d08256af66f73734d3bbecd85267f9461fa2fc
+    test/e2e/Dockerfile: sha256:e50412df2549f20013ab42357ee905388924c3f165b91364e8c1284ca1daad86
+    test/e2e/scripts/helpers.sh: sha256:95586cdddcab4822966708e6823dc3d1bf160896235c2399e2ead28a53dfbd16
+    test/e2e/scripts/interactive.sh: sha256:30f6ad9bacbd3d8f17cedb12d99d581036a2eae033783343948d8f03e3c4d2e6
+    test/e2e/scripts/run_all_tests.sh: sha256:4477378a585ce113b9918b9e56130b32199c98b9aeedab9d3cc54d518bb05cef
+    test/e2e/scripts/run_tests.sh: sha256:4477378a585ce113b9918b9e56130b32199c98b9aeedab9d3cc54d518bb05cef
+    test/e2e/scripts/runner_self_test.sh: sha256:bcd6ac39d92cdb82f67405dfe04c50fc3dd890945112dfc47abdd80519299c50
+    test/e2e/scripts/test_open_file.sh: sha256:60d968b60024701d7e8a4598ae183eac83a67d5bf3e780ea55c0d4360aa2ee0f
+    test/e2e/scripts/tests/archive_tests.sh: sha256:4128b321d793fa5670c62c0f26f04e4c7455fc2943815973ca19d721ec6dc70d
+    test/e2e/scripts/tests/background_tests.sh: sha256:46dc8e53b7062b1a9881d5eb016121e7124396ee29edb40a17e66abcd209cece
+    test/e2e/scripts/tests/basic_tests.sh: sha256:8e54d971c63bf6d6f143148542ac179a3cb052cc422fdf12c18df4d25e29b3fe
+    test/e2e/scripts/tests/bookmark_tests.sh: sha256:b352f7af69922fc7e7a4703b7f6038f34075661d29285375e328b0f990ff1a5d
+    test/e2e/scripts/tests/config_tests.sh: sha256:abc8a82e3baaf00c0150dacff91bda8b97e46634fff4a8e3d4ee910f1a3e161a
+    test/e2e/scripts/tests/copy_move_tests.sh: sha256:9cb2dc9345f278c6dfe5af2afc01368a8627b83d2051ad57fcd25cb701ac0d75
+    test/e2e/scripts/tests/cursor_preserve_tests.sh: sha256:d48038dc93cbafc001e767ea126d10f485a1b1477cb65913a6237e05ecff8d00
+    test/e2e/scripts/tests/cursor_tests.sh: sha256:57bf611dcfbae273ea14cffd8823c8413ce87c5338c022e0deba1eba2a6553fd
+    test/e2e/scripts/tests/directory_tests.sh: sha256:f67e41a3d624225c7d3e0f4bae3e04b230536d2d72023a4c3c59037ca7c27c42
+    test/e2e/scripts/tests/file_operation_tests.sh: sha256:e16bb9983c353259ca4c4f2be99a494249c36c71138290666120417e0c7f127a
+    test/e2e/scripts/tests/history_tests.sh: sha256:528e32165c74745447b9818709a9cbfaed5739c3e1f20f37b1c16891ab834d01
+    test/e2e/scripts/tests/mark_tests.sh: sha256:565a7091f59297f63a97cf5422922d010341d1f950616fea81914b72ae1433c4
+    test/e2e/scripts/tests/mouse_tests.sh: sha256:e34af80a6f646b52aa888ad2501c277ae49d82a5c2529032776e22b4eeb2a21b
+    test/e2e/scripts/tests/shell_tests.sh: sha256:147806bc04242b7727d4b017634d1c2dc3d0fbda2821a2ca19f829d8f18be10a
+    test/e2e/scripts/tests/sort_tests.sh: sha256:c0c130f4cdf144f525e5cd4a75fa9ea580cb5f44fceab57f8df090f7c176f371
+artifacts: []
+patches: []
+progress_fingerprint: null
+stale_redispatch_count: 0
+resolved_input_cache: {}
+last_error: null
