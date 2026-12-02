@@ -503,9 +503,9 @@ func (m Model) handleExecFinished(msg execFinishedMsg) (tea.Model, tea.Cmd) {
 	if msg.err != nil {
 		m.statusMessage = fmt.Sprintf("Command failed: %v", msg.err)
 		m.isStatusError = true
-		return m, statusMessageClearCmd(5 * time.Second)
+		return m, tea.Batch(tea.EnableMouseCellMotion, statusMessageClearCmd(5*time.Second))
 	}
-	return m, nil
+	return m, tea.EnableMouseCellMotion
 }
 
 // handleShellCommandFinished はシェルコマンド完了を処理
@@ -521,9 +521,9 @@ func (m Model) handleShellCommandFinished(msg shellCommandFinishedMsg) (tea.Mode
 	if msg.err != nil {
 		m.statusMessage = fmt.Sprintf("Shell command failed: %v", msg.err)
 		m.isStatusError = true
-		return m, statusMessageClearCmd(5 * time.Second)
+		return m, tea.Batch(tea.EnableMouseCellMotion, statusMessageClearCmd(5*time.Second))
 	}
-	return m, nil
+	return m, tea.EnableMouseCellMotion
 }
 
 // refreshPanesAfterBatchOperation refreshes both panes after a batch operation.
