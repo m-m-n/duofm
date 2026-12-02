@@ -1,0 +1,168 @@
+schema_version: 1
+feature: exec-return-mouse-restore
+created: '2026-12-02'
+base_branch: main
+goal: |
+  # 外部コマンド（Edit・シェル実行など）から戻るとマウスクリックが効かなくなる
+
+  種別: バグ
+
+  ## 現象
+
+  外部コマンドを前面で実行して duofm に戻ると、マウスクリックが効かなくなる。
+
+  ## 再現手順
+
+  1. duofm を起動し、マウスクリックでカーソル移動できることを確認する
+  2. ファイルを選んで Edit（`$EDITOR` = nvim）で開き、終了して duofm に戻る
+  3. マウスでクリックしても反応しない
+
+  シェルコマンド実行で戻ったときも同じ現象が起きる。
+
+  ## 期待する挙動
+
+  外部コマンドから戻った後もマウスクリックが効く。
+
+  ## 完了の定義
+
+  - [ ] 再現手順で現象が起きない
+  - [ ] 再発を検出するテストがある
+
+  ## 該当箇所
+
+  - `cmd/duofm/main.go:104` — 起動時に `tea.WithMouseCellMotion()` でマウスを有効化（`CSI ?1002h` / `CSI ?1006h`）
+  - bubbletea v1.3.10 `tty.go:45` — `ReleaseTerminal` → `restoreTerminalState` が `disableMouse()` でマウスを無効化
+  - bubbletea v1.3.10 `tea.go:885` — `RestoreTerminal` は代替画面・ブラケットペースト・フォーカス報告は復元するが、マウスは復元しない
+  - nvim 0.11 も終了時に `CSI ?1002l` / `CSI ?1006l` を送る
+  - `tea.ExecProcess` を使う経路はすべて該当する（`internal/ui/exec.go`）
+    - `openWithEditor`（Edit）
+    - `executeShellCommand`（シェル実行）
+    - `openWithViewer`（ページャ）
+    - `openWithCustomForeground`
+    - `tryCommands`（MIME 設定の前面起動）
+
+  修正案: `execFinishedMsg` と `shellCommandFinishedMsg` の受信時に `tea.EnableMouseCellMotion` を返してマウスを再有効化する。
+
+  ## 実害・発生条件
+
+  端末に依存しない（ghostty で発生）。外部コマンドを一度でも前面実行すると、duofm を再起動するまでマウス操作ができない。
+parent_branch: em-workflow/exec-return-mouse-restore/integration
+tier: full
+tier_decision:
+  by: orchestrator
+  confidence:
+    description_only:
+      '0': 0.0
+      '1': 0.83
+      '2': 0.17
+      '3': 0.0
+    description_plus_code:
+      '0': 0.0
+      '1': 0.79
+      '2': 0.21
+      '3': 0.0
+  at: '2026-12-02T20:52:52+09:00'
+  reductions: []
+project:
+  license: MIT
+  design_system:
+    kind: project_native
+    paths:
+    - internal/ui/theme.go
+    - internal/ui/styles.go
+    - internal/config/colors.go
+  components:
+    duofm:
+      language: go
+      build_command: podman run --rm --userns=keep-id -v "$PWD":"$PWD" -w "$PWD" -v "$HOME/go/src/duofm/.git":"$HOME/go/src/duofm/.git":ro -v duofm-gomod:/gomod:U -v duofm-gocache:/gocache:U -e GOMODCACHE=/gomod -e GOCACHE=/gocache -e GOTOOLCHAIN=local -e DISPLAY=:0 -e GIT_CONFIG_COUNT=2 -e GIT_CONFIG_KEY_0=init.defaultBranch -e GIT_CONFIG_VALUE_0=main -e GIT_CONFIG_KEY_1=safe.directory -e GIT_CONFIG_VALUE_1="$HOME/go/src/duofm" docker.io/library/golang:1.25.5-trixie make build
+      test_command: podman run --rm --userns=keep-id -v "$PWD":"$PWD" -w "$PWD" -v "$HOME/go/src/duofm/.git":"$HOME/go/src/duofm/.git":ro -v duofm-gomod:/gomod:U -v duofm-gocache:/gocache:U -e GOMODCACHE=/gomod -e GOCACHE=/gocache -e GOTOOLCHAIN=local -e DISPLAY=:0 -e GIT_CONFIG_COUNT=2 -e GIT_CONFIG_KEY_0=init.defaultBranch -e GIT_CONFIG_VALUE_0=main -e GIT_CONFIG_KEY_1=safe.directory -e GIT_CONFIG_VALUE_1="$HOME/go/src/duofm" docker.io/library/golang:1.25.5-trixie go test ./...
+      format_command: podman run --rm --userns=keep-id -v "$PWD":"$PWD" -w "$PWD" -v "$HOME/go/src/duofm/.git":"$HOME/go/src/duofm/.git":ro -v duofm-gomod:/gomod:U -v duofm-gocache:/gocache:U -e GOMODCACHE=/gomod -e GOCACHE=/gocache -e GOTOOLCHAIN=local -e DISPLAY=:0 -e GIT_CONFIG_COUNT=2 -e GIT_CONFIG_KEY_0=init.defaultBranch -e GIT_CONFIG_VALUE_0=main -e GIT_CONFIG_KEY_1=safe.directory -e GIT_CONFIG_VALUE_1="$HOME/go/src/duofm" docker.io/library/golang:1.25.5-trixie gofmt -w .
+      e2e_test_command: make test-e2e-build && make test-e2e
+    runner-self-test:
+      language: bash
+      test_command: bash test/e2e/scripts/runner_self_test.sh
+workflow:
+- id: create-spec
+  artifacts:
+  - REQUIREMENTS.md
+  - SPEC.md
+  status: completed
+  completed_at_commit: 948aaccb57dbd55feebf03955c78f48770de1a56
+- id: design
+  artifacts:
+  - DESIGN.md
+  - design/
+  status: skipped
+  skipped_reason: TUI の不具合修正で、画面の見た目や配置は変わらない。変更するのは完了メッセージの handler が返す cmd だけ。
+- id: create-plan
+  artifacts:
+  - IMPLEMENTATION.md
+  - VERIFICATION.md
+  - tasks/
+  status: pending
+- id: implement
+  status: pending
+  base_commit: a1de736463eed7e6f85f4d504d3e2877246eb90e
+- id: review
+  status: pending
+- id: verify
+  status: pending
+  result: null
+  round: 0
+  passed_ids: []
+  failed_items: []
+- id: retrospect
+  status: pending
+tasks: {}
+review:
+  status: pending
+  rounds_completed: 0
+  residual_critical_high: 0
+  needs_rework: false
+requirements:
+  FR1:
+    title: exec 完了時のマウス再有効化
+    status: ok
+    tbd_reason: null
+    excluded_reason: null
+    tasks: []
+    tests:
+    - TS-1
+    - TS-2
+    - TS-5
+    - TS-7
+  FR2:
+    title: シェルコマンド完了時のマウス再有効化
+    status: ok
+    tbd_reason: null
+    excluded_reason: null
+    tasks: []
+    tests:
+    - TS-3
+    - TS-4
+    - TS-6
+    - TS-7
+  FR3:
+    title: 既存の完了処理の維持
+    status: ok
+    tbd_reason: null
+    excluded_reason: null
+    tasks: []
+    tests:
+    - TS-7
+  NFR1:
+    title: 依存の維持
+    status: ok
+    tbd_reason: null
+    excluded_reason: null
+    tasks: []
+    tests:
+    - TS-7
+batch:
+  review_rework_count: 0
+  verify_rework:
+    rounds: 0
+    failed_id_counts: {}
+  infra_resume:
+    rounds: 0
+    cap: 2

@@ -13,3 +13,15 @@ records:
   resolution_note: 'gate: create-spec.design-step; policy decide_autonomously; round-1
     packet lacked the option and was marked obsolete, analyst resolved it in round
     2'
+- question_id: create-spec.design-system
+  packet_id: null
+  answered_at: '2026-12-02T21:03:47+09:00'
+  source: batch-decision-table
+  answer_mode: single_select
+  selected_option_ids:
+  - project_native
+  freeform: null
+  normalized_answer: 'project_native: internal/ui/theme.go, internal/ui/styles.go,
+    internal/config/colors.go'
+  resolution_note: 'gate: create-spec.design-system; policy top_candidate_or_none;
+    3 candidates detected (lipgloss theme/styles, ANSI color config)'

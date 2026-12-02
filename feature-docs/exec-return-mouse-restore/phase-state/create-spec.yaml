@@ -1,7 +1,7 @@
 schema_version: 1
 feature: exec-return-mouse-restore
 phase: create-spec
-status: dispatching
+status: completed
 generation: 1
 base_revision: 407098b1a34673b1433c084e4de01d7a491fcd2f
 last_input_digest: sha256:2bebbfbb7bfebea0d33104c7cac22fb7da7028ee0a6220f9a656f21e3dbc83fd
