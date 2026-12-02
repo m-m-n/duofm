@@ -5,7 +5,7 @@ status: dispatching
 generation: 1
 base_revision: 407098b1a34673b1433c084e4de01d7a491fcd2f
 last_input_digest: sha256:2bebbfbb7bfebea0d33104c7cac22fb7da7028ee0a6220f9a656f21e3dbc83fd
-active_request_id: create-spec-run-0003
+active_request_id: null
 packets:
   create-spec-q0001:
     status: answered
@@ -110,11 +110,20 @@ worker_runs:
     test/e2e/scripts/tests/sort_tests.sh: sha256:c0c130f4cdf144f525e5cd4a75fa9ea580cb5f44fceab57f8df090f7c176f371
   self_write_set: []
 - request_id: create-spec-run-0003
-  status: dispatched
+  status: completed
   input_digest: sha256:2bebbfbb7bfebea0d33104c7cac22fb7da7028ee0a6220f9a656f21e3dbc83fd
-  output_digest: null
+  output_digest: sha256:5ee64cc5555ad8aafd52cf73d23a695bfbf03def353915fd19868c19f9444b77
   dispatch_digest_inputs: {}
-artifacts: []
+  self_write_set:
+  - feature-docs/exec-return-mouse-restore/REQUIREMENTS.md
+  - feature-docs/exec-return-mouse-restore/SPEC.md
+artifacts:
+- path: feature-docs/exec-return-mouse-restore/REQUIREMENTS.md
+  sha256: sha256:e958b1e9f35906d135c246992b964ab942d3a5c6e7e25a5e15d73cb5ba06f904
+  produced_by: create-spec-run-0003
+- path: feature-docs/exec-return-mouse-restore/SPEC.md
+  sha256: sha256:2f7f80c9ccb3d9d00b183e1ff514bd9ecd3d217cd6bf57bba760c1d5b959cb7b
+  produced_by: create-spec-run-0003
 patches: []
 progress_fingerprint: null
 stale_redispatch_count: 0
