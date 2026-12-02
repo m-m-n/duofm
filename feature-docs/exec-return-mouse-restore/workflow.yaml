@@ -109,11 +109,32 @@ workflow:
   status: completed
   completed_at_commit: da67667e28511e26e611d9c607c1fd2a3c65d660
 - id: verify
-  status: in_progress
-  result: null
-  round: 0
-  passed_ids: []
+  status: completed
+  completed_at_commit: 471e28da93f8a5f3ab94dc95209e2f0485f42eff
+  result: pass
+  round: 1
+  passed_ids:
+  - TS-1
+  - TS-2
+  - TS-3
+  - TS-4
+  - TS-5
+  - TS-6
+  - TS-7
+  - AC1
+  - AC2
+  - AC3
+  - AC4
+  - AC5
+  - AC6
   failed_items: []
+  not_evaluated:
+  - id: M-1
+    note: 実端末と nvim が必要な手動確認のため無人実行では未評価
+  - id: M-2
+    note: 実端末が必要な手動確認のため無人実行では未評価
+  - id: M-3
+    note: 実端末が必要な手動確認のため無人実行では未評価
 - id: retrospect
   status: pending
 tasks:
