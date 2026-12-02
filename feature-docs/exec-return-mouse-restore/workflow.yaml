@@ -99,7 +99,8 @@ workflow:
   - IMPLEMENTATION.md
   - VERIFICATION.md
   - tasks/
-  status: pending
+  status: completed
+  completed_at_commit: 71aff6dd2f2e031ccec9743905e571dc3cba28e3
 - id: implement
   status: pending
   base_commit: a1de736463eed7e6f85f4d504d3e2877246eb90e
@@ -113,7 +114,28 @@ workflow:
   failed_items: []
 - id: retrospect
   status: pending
-tasks: {}
+tasks:
+  task0001:
+    title: Re-enable mouse mode on external command completion
+    plan: tasks/task0001.md
+    files:
+    - internal/ui/model_update.go
+    - internal/ui/model_update_exec_mouse_test.go
+    - test/e2e/scripts/tests/mouse_tests.sh
+    - test/e2e/scripts/run_all_tests.sh
+    skills:
+    - frontend-impl
+    domains:
+    - ui
+    complexity: medium
+    requirements:
+    - FR1
+    - FR2
+    - FR3
+    - NFR1
+    status: pending
+    branch: null
+    notes: null
 review:
   status: pending
   rounds_completed: 0
@@ -125,7 +147,8 @@ requirements:
     status: ok
     tbd_reason: null
     excluded_reason: null
-    tasks: []
+    tasks:
+    - task0001
     tests:
     - TS-1
     - TS-2
@@ -136,7 +159,8 @@ requirements:
     status: ok
     tbd_reason: null
     excluded_reason: null
-    tasks: []
+    tasks:
+    - task0001
     tests:
     - TS-3
     - TS-4
@@ -147,7 +171,8 @@ requirements:
     status: ok
     tbd_reason: null
     excluded_reason: null
-    tasks: []
+    tasks:
+    - task0001
     tests:
     - TS-7
   NFR1:
@@ -155,7 +180,8 @@ requirements:
     status: ok
     tbd_reason: null
     excluded_reason: null
-    tasks: []
+    tasks:
+    - task0001
     tests:
     - TS-7
 batch:
