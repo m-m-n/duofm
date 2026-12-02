@@ -4,8 +4,8 @@ phase: create-spec
 status: dispatching
 generation: 1
 base_revision: 407098b1a34673b1433c084e4de01d7a491fcd2f
-last_input_digest: sha256:15660cfee3d6ccca2c27f9063258763109a7f1e2eb7b4e30e93a47b8831d7e53
-active_request_id: create-spec-run-0002
+last_input_digest: sha256:2bebbfbb7bfebea0d33104c7cac22fb7da7028ee0a6220f9a656f21e3dbc83fd
+active_request_id: create-spec-run-0003
 packets:
   create-spec-q0001:
     status: answered
@@ -72,9 +72,9 @@ worker_runs:
     test/e2e/scripts/tests/shell_tests.sh: sha256:147806bc04242b7727d4b017634d1c2dc3d0fbda2821a2ca19f829d8f18be10a
     test/e2e/scripts/tests/sort_tests.sh: sha256:c0c130f4cdf144f525e5cd4a75fa9ea580cb5f44fceab57f8df090f7c176f371
 - request_id: create-spec-run-0002
-  status: dispatched
+  status: completed
   input_digest: sha256:15660cfee3d6ccca2c27f9063258763109a7f1e2eb7b4e30e93a47b8831d7e53
-  output_digest: null
+  output_digest: sha256:0b4510c7126d11dbd627f1bc5b8714680642f4e30e9bacdda4e0eb3c9e6ee621
   dispatch_digest_inputs:
     CLAUDE.md: sha256:176f6972c3584ae335fb0fe1665cfff7e539f383fdb95138e545c1ec6ed862b2
     LICENSE: sha256:76519503c51bd2596f249bffaed80488e59250633be6aca4c55de96b95cb178a
@@ -108,6 +108,12 @@ worker_runs:
     test/e2e/scripts/tests/mouse_tests.sh: sha256:e34af80a6f646b52aa888ad2501c277ae49d82a5c2529032776e22b4eeb2a21b
     test/e2e/scripts/tests/shell_tests.sh: sha256:147806bc04242b7727d4b017634d1c2dc3d0fbda2821a2ca19f829d8f18be10a
     test/e2e/scripts/tests/sort_tests.sh: sha256:c0c130f4cdf144f525e5cd4a75fa9ea580cb5f44fceab57f8df090f7c176f371
+  self_write_set: []
+- request_id: create-spec-run-0003
+  status: dispatched
+  input_digest: sha256:2bebbfbb7bfebea0d33104c7cac22fb7da7028ee0a6220f9a656f21e3dbc83fd
+  output_digest: null
+  dispatch_digest_inputs: {}
 artifacts: []
 patches: []
 progress_fingerprint: null

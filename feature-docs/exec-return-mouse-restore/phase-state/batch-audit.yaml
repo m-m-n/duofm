@@ -1,0 +1,15 @@
+schema_version: 1
+feature: exec-return-mouse-restore
+records:
+- question_id: design-step.decision
+  packet_id: create-spec-q0001
+  answered_at: '2026-12-02T21:00:50+09:00'
+  source: batch-decision-table
+  answer_mode: single_select
+  selected_option_ids:
+  - decide_autonomously
+  freeform: null
+  normalized_answer: analyst が自律判断し design step を skipped とした（見た目の変更なし）
+  resolution_note: 'gate: create-spec.design-step; policy decide_autonomously; round-1
+    packet lacked the option and was marked obsolete, analyst resolved it in round
+    2'
