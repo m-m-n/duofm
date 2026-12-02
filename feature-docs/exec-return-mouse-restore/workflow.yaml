@@ -136,7 +136,7 @@ workflow:
   - id: M-3
     note: 実端末が必要な手動確認のため無人実行では未評価
 - id: retrospect
-  status: pending
+  status: in_progress
 tasks:
   task0001:
     title: Re-enable mouse mode on external command completion
